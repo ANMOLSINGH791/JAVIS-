@@ -1,79 +1,170 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JARVIS Interface</title>
-<style>
-body {
-margin: 0;
-background-color: #000;
-color: #00ffcc;
-font-family: 'Courier New', Courier, monospace;
-display: flex;
-justify-content: center;
-align-items: center;
-height: 100vh;
-overflow: hidden;
-}
-.hud-container {
-position: relative;
-width: 300px;
-height: 300px;
-display: flex;
-justify-content: center;
-align-items: center;
-}
-.arc-reactor {
-width: 150px;
-height: 150px;
-border: 4px solid #00ffcc;
-border-radius: 50%;
-position: absolute;
-box-shadow: 0 0 20px #00ffcc, inset 0 0 20px #00ffcc;
-animation: spin 10s linear infinite;
-}
-.core {
-width: 80px;
-height: 80px;
-background: radial-gradient(circle, #ffffff, #00bfff, #00008b);
-border-radius: 50%;
-box-shadow: 0 0 40px #ffffff, 0 0 80px #00bfff;
-animation: pulse 2s infinite alternate;
-}
-@keyframes spin { 100% { transform: rotate(360deg); } }
-@keyframes pulse { 0% { transform: scale(0.9); opacity: 0.8; } 100% { transform: scale(1.1); opacity: 1; } }
-.status-text {
-position: absolute;
-bottom: 20px;
-font-size: 1.2rem;
-text-shadow: 0 0 10px #00ffcc;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIX AI Interface</title>
+    <style>
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-magenta: #ff007f;
+            --dark-bg: #0a0a12;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(0, 243, 255, 0.2);
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            background-image: 
+                radial-gradient(circle at top right, #1a0b36, transparent),
+                radial-gradient(circle at bottom left, #0b2b36, transparent);
+            color: white;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .header {
+            text-align: center;
+            padding: 15px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        #terminal {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .log {
+            background: var(--glass-bg);
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 3px solid var(--neon-cyan);
+            backdrop-filter: blur(10px);
+        }
+
+        .user-log {
+            border-left-color: var(--neon-magenta);
+            align-self: flex-end;
+            background: rgba(255, 0, 127, 0.1);
+        }
+
+        .controls {
+            padding: 20px;
+            display: flex;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(15px);
+        }
+
+        input {
+            flex: 1;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 15px;
+            color: white;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 10px var(--glass-border);
+        }
+
+        button {
+            background: var(--neon-cyan);
+            border: none;
+            padding: 15px 25px;
+            color: black;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+    </style>
 </head>
 <body>
-<div class="hud-container">
-<div class="arc-reactor"></div>
-<div class="core"></div>
-<div class="status-text">SYSTEM ONLINE</div>
-</div>
-<script>
-console.log("JARVIS Initialized.");
-</script>
+
+    <div class="header">J.A.R.V.I.S. V2.0 // ONLINE</div>
+
+    <div id="terminal">
+        <div class="log">System initialized. Ready for voice or text commands.</div>
+    </div>
+
+    <div class="controls">
+        <input type="text" id="userInput" placeholder="Type a command...">
+        <button id="sendBtn">SEND</button>
+        <button id="micBtn">VOICE</button>
+    </div>
+
+    <script>
+        const terminal = document.getElementById('terminal');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const micBtn = document.getElementById('micBtn');
+
+        function logMessage(text, isUser = false) {
+            const div = document.createElement('div');
+            div.classList.add('log');
+            if (isUser) div.classList.add('user-log');
+            div.textContent = text;
+            terminal.appendChild(div);
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+        function processCommand(input) {
+            if (!input.trim()) return;
+            logMessage(input, true);
+            const cmd = input.toLowerCase();
+
+            setTimeout(() => {
+                if (cmd.includes('time')) {
+                    logMessage("Current time: " + new Date().toLocaleTimeString());
+                } else if (cmd.includes('hello') || cmd.includes('hi'))  } else if (cmd.includes('hello') || cmd.includes('hi')) {
+                    logMessage("Greetings. Systems operating at peak efficiency.");
+                } else {
+                    logMessage("Command '" + input + "' processed. Standing by.");
+                }
+            }, 500);
+        }
+
+        sendBtn.addEventListener('click', () => {
+            processCommand(userInput.value);
+            userInput.value = '';
+        });
+
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                processCommand(userInput.value);
+                userInput.value = '';
+            }
+        });
+
+        // Simple Speech Synthesis
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.pitch = 0.8;
+                utterance.rate = 1.0;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+    </script>
 </body>
 </html>
-<script>
-  window.addEventListener('click', () => {
-    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
-    recognition.lang = 'hin-IN';
-    recognition.onresult = (event) => {
-      const command = event.results[0][0].transcript;
-      if (command.toLowerCase().includes('jarvis')) {
-        speak("Sir, JI SIR MA TAYAR HUU.");
-      }
-    };
-    recognition.start();
-  });
-</script>
-ੋਇਹ ਰਿਹਾ ਪੂਰਾ ਕੋਡ, ਇਸ ਨੂੰ ਕਾਪੀ ਕਰਕੇ ਆਪਣੀ ਐਡੀਟਰ ਫਾਈਲ ਵਿੱਚ ਪੇਸਟ ਕਰ ਦਿਓ ਅਤੇ ਸੇਵ ਕਰੋ।
